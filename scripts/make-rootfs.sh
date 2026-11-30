@@ -7,7 +7,7 @@
 set -euo pipefail
 R=/out/rootfs
 D=/out/doc
-triplet="$(dpkg-architecture -qDEB_HOST_MULTIARCH)"
+triplet="$(gcc -dumpmachine)"
 plug="/usr/lib/${triplet}/qt6/plugins"
 mkdir -p "${R}/usr/bin" "${R}/var/lib/dpkg/status.d" "${R}/usr/share/doc" "${D}/qbittorrent" "${D}/libtorrent" "${D}/boost" /out/vol/config /out/vol/downloads
 install -m 0555 /out/install/usr/bin/qbittorrent-nox "${R}/usr/bin/qbittorrent-nox"
@@ -49,6 +49,8 @@ for p in $(cat /tmp/pkgs); do
       */qt6/plugins/networkinformation/*) continue ;;
       /usr/share/man/*|/usr/share/info/*|/usr/share/lintian/*|/usr/share/locale/*|/usr/share/bug/*|/usr/share/doc/*/changelog*|/usr/share/doc/*/NEWS*) continue ;;
     esac
+    # the static base is usr-merged (/lib -> usr/lib): never create a real /lib, /bin or /sbin directory in the rootfs
+    case "${f}" in /lib/*|/lib64/*|/bin/*|/sbin/*) f="/usr${f}" ;; esac
     if [ -d "${f}" ] && [ ! -L "${f}" ]; then continue; fi
     cp -a --parents "${f}" "${R}"
   done
