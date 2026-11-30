@@ -36,6 +36,8 @@ chmod +x "${bin}/docker" "${bin}/curl"
 mkfs() { # $1 dir
   local d="$1" t=x86_64-linux-gnu
   rm -rf "${d}"; mkdir -p "${d}/usr/bin" "${d}/usr/lib/${t}/qt6/plugins/tls" "${d}/usr/lib/${t}/qt6/plugins/sqldrivers"
+  mkdir -p "${d}/usr/share/doc/qbittorrent" "${d}/usr/share/doc/libtorrent"
+  : > "${d}/usr/share/doc/qbittorrent/COPYING"; : > "${d}/usr/share/doc/libtorrent/LICENSE"; : > "${d}/usr/share/doc/libtorrent/try_signal.LICENSE"
   : > "${d}/usr/bin/qbittorrent-nox"; : > "${d}/usr/lib/${t}/qt6/plugins/tls/libqopensslbackend.so"; : > "${d}/usr/lib/${t}/qt6/plugins/sqldrivers/libqsqlite.so"
 }
 run() { # env assignments as args; prints output, returns smoke.sh status
@@ -64,4 +66,6 @@ mkfs "${work}/fs";                                   expect "BC-S6 docker cp dae
 mkfs "${work}/fs"; rm "${work}/fs/usr/bin/qbittorrent-nox"
                                                      expect "BC-S7 positive control: binary missing" 1 "probe control"
 mkfs "${work}/fs";                                   expect "BC-S8 WebAPI answers 200 unauthenticated" 1 "returned 200, expected 403" FAKE_HTTP=200
+mkfs "${work}/fs"; rm "${work}/fs/usr/share/doc/libtorrent/try_signal.LICENSE"
+                                                     expect "BC-S9 try_signal licence not shipped" 1 "licence notice .*try_signal.LICENSE missing"
 exit "${fail}"

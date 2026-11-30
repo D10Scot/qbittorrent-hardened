@@ -39,3 +39,9 @@ echo "smoke.sh: ok: no shell or package manager"
 code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/v2/app/version)"
 test "${code}" = "403" || { echo "smoke.sh: FAIL: unauthenticated /api/v2/app/version returned ${code}, expected 403" >&2; exit 1; }
 echo "smoke.sh: ok: WebAPI refuses unauthenticated requests"
+
+# Licence notices of what is compiled in (BSD-3 requires the notice in binary redistributions).
+for f in /usr/share/doc/qbittorrent/COPYING /usr/share/doc/libtorrent/LICENSE /usr/share/doc/libtorrent/try_signal.LICENSE; do
+  docker cp "${CONTAINER}:${f}" - > /dev/null || { echo "smoke.sh: FAIL: licence notice ${f} missing from the image" >&2; exit 1; }
+done
+echo "smoke.sh: ok: licence notices present"

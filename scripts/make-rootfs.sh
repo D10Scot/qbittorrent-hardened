@@ -65,9 +65,14 @@ done
 test -f "${R}/usr/lib/${triplet}/qt6/plugins/tls/libqopensslbackend.so"
 test -f "${R}/usr/lib/${triplet}/qt6/plugins/sqldrivers/libqsqlite.so"
 
-# licence notices: qBittorrent (GPL, OpenSSL exception), libtorrent (BSD-3), Boost headers (BSL-1.0)
+# licence notices: qBittorrent (GPL, OpenSSL exception), libtorrent and its try_signal submodule (BSD-3), Boost headers (BSL-1.0)
 cp /src/qbittorrent/COPYING /src/qbittorrent/COPYING.GPLv2 /src/qbittorrent/COPYING.GPLv3 /src/qbittorrent/AUTHORS "${D}/qbittorrent/"
 cp /src/libtorrent/LICENSE "${D}/libtorrent/LICENSE"
+# libtorrent compiles its deps/try_signal submodule (BSD-3-Clause, Copyright Arvid Norberg) into the shipped library: reproduce its notice
+cp /src/libtorrent/deps/try_signal/LICENSE "${D}/libtorrent/try_signal.LICENSE"
+for n in qbittorrent/COPYING libtorrent/LICENSE libtorrent/try_signal.LICENSE; do
+  test -s "${D}/${n}" || { echo "make-rootfs: licence notice ${n} is missing or empty" >&2; exit 1; }
+done
 cp /usr/share/doc/libboost1.83-dev/copyright "${D}/boost/copyright" 2>/dev/null || cp "$(ls /usr/share/doc/libboost1.*-dev/copyright | head -1)" "${D}/boost/copyright"
 cp /SOURCE-OFFER.txt "${D}/qbittorrent/SOURCE-OFFER.txt"
 {

@@ -79,8 +79,8 @@ Renovate (shared preset `renovate/image.json`) opens pull requests for the DHI b
 `LIBTORRENT_VERSION`/`LIBTORRENT_COMMIT` (libtorrent 2.1.x) and GitHub Actions after a 7-day minimum release age. Base digest and
 qBittorrent patch bumps automerge once the required checks are green; libtorrent bumps (the central preset has no rule for that
 dependency type yet, KD-009), minor, major and Action bumps wait for manual review. A weekly rebuild and
-rescan covers the gaps. Debian-sourced libraries (Qt 6) are frozen in `debs.lock.<arch>` against a `snapshot.debian.org` timestamp and are **not**
-automatically patched: see KD-004 in [docs/known-defects.md](docs/known-defects.md).
+rescan covers the gaps. Debian-sourced libraries (Qt 6) are frozen in `debs.lock.<arch>` against a `snapshot.debian.org` timestamp and are
+patched by the CI lock refresh (`refresh-lock.yml`, written, not yet observed; until then by hand): see KD-004 in [docs/known-defects.md](docs/known-defects.md).
 
 ## Licence and source
 
@@ -90,5 +90,5 @@ Upstream [qBittorrent](https://github.com/qbittorrent/qBittorrent) source is GPL
 GPL-3.0-or-later** (it contains GPLv3 assets), both with an OpenSSL linking exception. This image redistributes that binary, so the
 GPL obligations apply: the licence texts and AUTHORS ship at `/usr/share/doc/qbittorrent/`, and the Corresponding Source is offered in
 `/usr/share/doc/qbittorrent/SOURCE-OFFER.txt` (exact upstream commits, the build recipe in this repository, and a written offer).
-libtorrent (BSD-3-Clause, `/usr/share/doc/libtorrent/LICENSE`), Boost headers (BSL-1.0, `/usr/share/doc/boost/copyright`) and the
+libtorrent (BSD-3-Clause, `/usr/share/doc/libtorrent/LICENSE`) and its compiled-in `try_signal` submodule (BSD-3-Clause, `/usr/share/doc/libtorrent/try_signal.LICENSE`), Boost headers (BSL-1.0, `/usr/share/doc/boost/copyright`) and the
 Debian libraries including Qt 6 (LGPL-3.0, dynamically linked; `/usr/share/doc/<package>/copyright`) keep their own notices.

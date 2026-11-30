@@ -1,6 +1,6 @@
 # SLSA statement
 
-- **Mode:** S (source build) for both variants. Upstream is public GPL source; DHI has no qBittorrent, Qt, libtorrent or
+- **Mode:** S (source build) for the plain variant, the only variant in this repository so far (the `-vpn` variant is not built yet, see docs/VPN.md). Upstream is public GPL source; DHI has no qBittorrent, Qt, libtorrent or
   WireGuard-tools image (Mode W impossible, `dhi.io` returned 404 for each on 2026-11-30); Mode R would trust either the official
   image (unpinned base, unchecked Boost download, attestation over a `docker save` tarball rather than the pushed digest, root +
   `doas` + shell in the runtime) or third-party static binaries (no scannable Qt/OpenSSL/zlib/libtorrent).
