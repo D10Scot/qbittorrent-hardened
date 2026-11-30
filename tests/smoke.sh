@@ -19,9 +19,19 @@ docker cp "${CONTAINER}:/usr/lib/${tr}/qt6/plugins/sqldrivers/libqsqlite.so" - >
   || { echo "smoke.sh: FAIL: Qt sqlite driver missing" >&2; exit 1; }
 echo "smoke.sh: ok: Qt TLS and sqlite plugins present"
 
-# No shell and no package manager in the image (STANDARD 9.1).
+# No shell and no package manager in the image (STANDARD 9.1). "Absent" means the daemon says "Could not find the file";
+# any other docker cp failure (container gone, daemon error) fails the probe instead of passing as "absent", and a
+# positive control proves docker cp can see a file that must exist.
+docker cp "${CONTAINER}:/usr/bin/qbittorrent-nox" - > /dev/null \
+  || { echo "smoke.sh: FAIL: probe control: docker cp cannot read /usr/bin/qbittorrent-nox, so absence probes prove nothing" >&2; exit 1; }
 for f in /bin/sh /bin/bash /usr/bin/apt /usr/bin/dpkg; do
-  if docker cp "${CONTAINER}:${f}" - > /dev/null 2>&1; then echo "smoke.sh: FAIL: ${f} exists in the image" >&2; exit 1; fi
+  if err="$(docker cp "${CONTAINER}:${f}" - 2>&1 > /dev/null)"; then
+    echo "smoke.sh: FAIL: ${f} exists in the image" >&2; exit 1
+  fi
+  case "${err}" in
+    *"Could not find the file"*) ;;
+    *) echo "smoke.sh: FAIL: probing ${f} failed for a reason other than absence: ${err}" >&2; exit 1 ;;
+  esac
 done
 echo "smoke.sh: ok: no shell or package manager"
 

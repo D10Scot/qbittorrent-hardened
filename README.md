@@ -77,9 +77,10 @@ services:
 
 Renovate (shared preset `renovate/image.json`) opens pull requests for the DHI base digests, `APP_VERSION`/`APP_COMMIT` (qBittorrent),
 `LIBTORRENT_VERSION`/`LIBTORRENT_COMMIT` (libtorrent 2.1.x) and GitHub Actions after a 7-day minimum release age. Base digest and
-patch bumps automerge once the required checks are green; minor, major and Action bumps wait for review. A weekly rebuild and
-rescan covers the gaps. Debian-sourced libraries (Qt 6) are frozen in `debs.lock.<arch>`; see KD-004 in
-[docs/known-defects.md](docs/known-defects.md) for how those are refreshed.
+qBittorrent patch bumps automerge once the required checks are green; libtorrent bumps (the central preset has no rule for that
+dependency type yet, KD-009), minor, major and Action bumps wait for manual review. A weekly rebuild and
+rescan covers the gaps. Debian-sourced libraries (Qt 6) are frozen in `debs.lock.<arch>` against a `snapshot.debian.org` timestamp and are **not**
+automatically patched: see KD-004 in [docs/known-defects.md](docs/known-defects.md).
 
 ## Licence and source
 

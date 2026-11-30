@@ -25,7 +25,8 @@ smoke:
     QBT_CONFIRM_LEGAL_NOTICE: "1"
 egress:
   build:
-    - {host: deb.debian.org, reason: "signed apt archive for Qt6, cmake and Boost headers (versions and sha256 frozen in debs.lock.<arch>)"}
+    - {host: snapshot.debian.org, reason: "signed, timestamp-pinned Debian apt archive (scripts/debs.snapshot) for Qt6, cmake and Boost headers; versions and sha256 frozen in debs.lock.<arch>"}
+    - {host: dhi.io, reason: "DHI apt repository (dhi.io/deb) for +dhi package rebuilds, plus the DHI base images"}
     - {host: github.com, reason: "git clone of qBittorrent and libtorrent (tag signature, commit and submodule pins verified)"}
     - {host: codeload.github.com, reason: "github tarball/clone transport"}
 build_bases: []

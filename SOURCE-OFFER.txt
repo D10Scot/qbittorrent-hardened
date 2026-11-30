@@ -11,8 +11,12 @@ Corresponding Source for the qBittorrent and libtorrent binaries is exactly:
   libtorrent    https://github.com/arvidn/libtorrent         at the commit in /usr/share/doc/qbittorrent/BUILD-INFO (LIBTORRENT_COMMIT)
   build recipe  https://github.com/D10Scot/qbittorrent-hardened   (Dockerfile and scripts/ at the image's source commit)
 
-Qt 6 and every other Debian package: the Debian source packages for the exact versions listed in
-/var/lib/dpkg/status.d/ (https://snapshot.debian.org/ and https://deb.debian.org/debian/pool/).
+Qt 6 and every other Debian package: the exact versions are listed in /var/lib/dpkg/status.d/.
+  - Versions with a "+dhiN" suffix (for example libkrb5-3 1.21.3-5+deb13u2+dhi0, libgnutls30t64, libstdc++6, libcurl3t64-gnutls)
+    are rebuilds published by Docker Hardened Images and were never published by Debian. Their source packages are in the
+    DHI apt source index: https://dhi.io/deb/debian/main (suite trixie, component main, main/source/Sources.gz).
+  - All other versions (for example Qt 6.8.2+dfsg-9+deb13u2) are Debian packages: https://snapshot.debian.org/ and
+    https://deb.debian.org/debian/pool/.
 
 Written offer (GPLv3 section 6(b)): for at least three years after this image version was published, and for as long as we
 offer spare parts or customer support for it, anyone who holds a copy of this image may obtain the complete Corresponding

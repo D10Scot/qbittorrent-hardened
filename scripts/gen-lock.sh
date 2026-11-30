@@ -2,6 +2,7 @@
 # Runs inside the pinned build image (see scripts/update-debs.sh). Prints one "name=version sha256" line per package
 # apt would download for scripts/debs.top.
 set -euo pipefail
+/scripts/apt-snapshot.sh
 rm -f /var/cache/apt/archives/*.deb
 apt-get update >&2
 # shellcheck disable=SC2046

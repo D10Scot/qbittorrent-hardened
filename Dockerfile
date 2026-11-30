@@ -7,7 +7,8 @@ ARG LIBTORRENT_VERSION=v2.1.3
 ARG LIBTORRENT_COMMIT=87b77c039e98200e0e7625ddc5bdc55b44c7f2c1
 
 # Build stage: DHI buildpack-deps (gcc 14, git, openssl and zlib headers). cmake, Qt6 and Boost headers come from the
-# signed Debian/DHI apt repositories, frozen by hash in debs.lock.<arch> (scripts/install-debs.sh).
+# signed Debian (snapshot.debian.org at the scripts/debs.snapshot timestamp) and DHI apt repositories, frozen by hash in
+# debs.lock.<arch> (scripts/install-debs.sh).
 FROM dhi.io/buildpack-deps:trixie-dev@sha256:34f82081f80fa4dc36d700d90c618f9c2095fe9e68b2ec5f6a7f41347573469e AS build
 ARG APP_VERSION
 ARG APP_COMMIT

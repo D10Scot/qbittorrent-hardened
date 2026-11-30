@@ -3,7 +3,8 @@
 #  1. closure = ldd over qbittorrent-nox and the Qt plugins we ship (resolved library paths, no "not found")
 #  2. each library path is mapped to its Debian package; packages already in the static base (libc6, libgcc-s1) are skipped
 #  3. each package's files are copied, plus its copyright file, plus a dpkg status.d record so scanners see the package
-# Library files come from the exact packages frozen in debs.lock.<arch>.
+# Library files come from the build image: Qt and the other packages frozen in debs.lock.<arch>, and the packages that
+# were already in the pinned dhi.io/buildpack-deps base (libkrb5, libgnutls, libstdc++ ...), which Renovate refreshes by digest.
 set -euo pipefail
 R=/out/rootfs
 D=/out/doc

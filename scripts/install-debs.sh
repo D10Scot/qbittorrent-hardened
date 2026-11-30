@@ -6,6 +6,7 @@ arch="$(dpkg --print-architecture)"
 lock="/scripts/debs.lock.${arch}"
 test -s "${lock}" || { echo "install-debs: missing ${lock}" >&2; exit 1; }
 pkgs="$(awk '!/^#/ && NF {print $1}' "${lock}" | tr '\n' ' ')"
+/scripts/apt-snapshot.sh
 rm -f /var/cache/apt/archives/*.deb
 apt-get update
 # shellcheck disable=SC2086
