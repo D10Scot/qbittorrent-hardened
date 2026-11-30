@@ -47,14 +47,18 @@ for p in $(cat /tmp/pkgs); do
     case "${f}" in
       /.|/usr|/usr/lib|/usr/share|/usr/share/doc) continue ;;
       */qt6/plugins/networkinformation/*) continue ;;
-      /usr/share/man/*|/usr/share/info/*|/usr/share/lintian/*|/usr/share/locale/*|/usr/share/bug/*|/usr/share/doc/*/changelog*|/usr/share/doc/*/NEWS*) continue ;;
+      /usr/share/man/*|/usr/share/info/*|/usr/share/lintian/*|/usr/share/locale/*|/usr/share/bug/*|/usr/share/doc/*|/usr/share/gdb/*|/usr/share/gcc/*|/usr/lib/tmpfiles.d/*) continue ;;
     esac
     # the static base is usr-merged (/lib -> usr/lib): never create a real /lib, /bin or /sbin directory in the rootfs
     case "${f}" in /lib/*|/lib64/*|/bin/*|/sbin/*) f="/usr${f}" ;; esac
     if [ -d "${f}" ] && [ ! -L "${f}" ]; then continue; fi
     cp -a --parents "${f}" "${R}"
   done
-  if [ -f "/usr/share/doc/${p}/copyright" ]; then cp -a --parents "/usr/share/doc/${p}/copyright" "${R}"; fi
+  # only the copyright file of the docs (some doc directories are symlinks to another package's directory, so dereference)
+  if [ -f "/usr/share/doc/${p}/copyright" ]; then
+    mkdir -p "${R}/usr/share/doc/${p}"
+    cp -L "/usr/share/doc/${p}/copyright" "${R}/usr/share/doc/${p}/copyright"
+  fi
   dpkg-query -s "${p}" | grep -v '^Conffiles:' > "${R}/var/lib/dpkg/status.d/${p}"
 done
 test -f "${R}/usr/lib/${triplet}/qt6/plugins/tls/libqopensslbackend.so"
