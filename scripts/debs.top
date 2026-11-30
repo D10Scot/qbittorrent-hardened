@@ -1,0 +1,17 @@
+# Top-level Debian packages installed in the build stage (one per line). debs.lock.<arch> is the frozen,
+# hash-verified resolution of this list; regenerate with scripts/update-debs.sh.
+# build only
+cmake
+ninja-build
+qt6-base-dev
+qt6-base-private-dev
+qt6-tools-dev
+qt6-tools-dev-tools
+libboost-dev
+gnupg
+# runtime (their ldd closure is what ships; see scripts/make-rootfs.sh)
+libqt6core6t64
+libqt6network6
+libqt6sql6
+libqt6sql6-sqlite
+libqt6xml6

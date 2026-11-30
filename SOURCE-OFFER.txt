@@ -1,0 +1,20 @@
+Source code for the software in this image
+==========================================
+
+This image contains qBittorrent (GPL-3.0-or-later with an OpenSSL linking exception), libtorrent-rasterbar (BSD-3-Clause),
+Boost headers compiled in (BSL-1.0), Qt 6 (LGPL-3.0, dynamically linked) and other Debian packages under their own licences
+(see /usr/share/doc/<package>/copyright).
+
+Corresponding Source for the qBittorrent and libtorrent binaries is exactly:
+
+  qBittorrent   https://github.com/qbittorrent/qBittorrent   at the commit in the image label org.opencontainers.image.revision
+  libtorrent    https://github.com/arvidn/libtorrent         at the commit in /usr/share/doc/qbittorrent/BUILD-INFO (LIBTORRENT_COMMIT)
+  build recipe  https://github.com/D10Scot/qbittorrent-hardened   (Dockerfile and scripts/ at the image's source commit)
+
+Qt 6 and every other Debian package: the Debian source packages for the exact versions listed in
+/var/lib/dpkg/status.d/ (https://snapshot.debian.org/ and https://deb.debian.org/debian/pool/).
+
+Written offer (GPLv3 section 6(b)): for at least three years after this image version was published, and for as long as we
+offer spare parts or customer support for it, anyone who holds a copy of this image may obtain the complete Corresponding
+Source, on a physical medium customarily used for software interchange for no more than the cost of the transfer, by opening
+an issue at https://github.com/D10Scot/qbittorrent-hardened/issues or via the repository's private security advisory form.

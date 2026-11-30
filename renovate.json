@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>D10Scot/hardened-images//renovate/image#v0.0.0"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "libtorrent version + commit pair (a second pinned component; the shared preset only knows APP_VERSION)",
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?\\s+ARG LIBTORRENT_VERSION=(?<currentValue>\\S+)\\s+ARG LIBTORRENT_COMMIT=(?<currentDigest>[0-9a-f]{40})"
+      ],
+      "depTypeTemplate": "component"
+    }
+  ]
+}
