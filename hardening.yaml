@@ -1,0 +1,33 @@
+mode: S
+user: "99:100"            # reason: match Unraid nobody:users ownership of /config and /downloads (STANDARD 9.1); the app runs as any UID
+read_only: true
+writable:
+  - path: /config
+    type: volume
+    reason: "qBittorrent profile: settings, resume data, logs, lockfile (QBT_PROFILE=/config)"
+  - path: /downloads
+    type: volume
+    reason: "download and incomplete-torrent storage; must be the same path as in the *arr apps"
+  - path: /tmp
+    type: tmpfs
+    options: "size=256m,mode=1777"
+cap_add: []
+ports:
+  - 8080
+  - 6881
+smoke:
+  ready:
+    http: "http://127.0.0.1:8080/"
+    expect_status: 200
+  timeout_seconds: 120
+  env:
+    TZ: Etc/UTC
+    QBT_CONFIRM_LEGAL_NOTICE: "1"
+egress:
+  build:
+    - {host: snapshot.debian.org, reason: "signed, timestamp-pinned Debian apt archive (scripts/debs.snapshot) for Qt6, cmake and Boost headers; versions and sha256 frozen in debs.lock.<arch>"}
+    - {host: dhi.io, reason: "DHI apt repository (dhi.io/deb) for +dhi package rebuilds, plus the DHI base images"}
+    - {host: github.com, reason: "git clone of qBittorrent and libtorrent (tag signature, commit and submodule pins verified)"}
+    - {host: codeload.github.com, reason: "github tarball/clone transport"}
+build_bases: []
+exceptions: []

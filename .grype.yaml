@@ -1,0 +1,6 @@
+ignore:
+  - vulnerability: CVE-2025-24528
+    package:
+      name: krb5
+      type: binary
+    reason: "See .trivyignore.yaml entry CVE-2025-24528 (expires 2027-02-01): Grype binary-classifier false positive, fixed in the shipped Debian package 1.21.3-5+deb13u2."
